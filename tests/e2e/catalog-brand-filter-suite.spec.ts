@@ -27,9 +27,12 @@ test("TC-002 - Filtering by ForgeFlex Tools shows only its products", {
   beforeResults = await home.resultsSignature();
   await home.forgeflexToolsCheckbox.check();
   await home.waitForResultsChange(beforeResults);
+  await expect(home.text("Bolt Cutters")).toHaveCount(0);
+  const filteredPage1 = await home.resultsSignature();
+  await home.page2Button.click();
+  await home.waitForResultsChange(filteredPage1);
   await expect(home.combinationPliersHeading).toBeVisible();
   await expect(home.priceFor("Combination Pliers")).toBeVisible();
-  await expect(home.text("Bolt Cutters")).toHaveCount(0);
   await home.expectResultsChanged(beforeResults);
   await home.open("/");
 });
@@ -43,6 +46,9 @@ test("TC-003 - Product detail page displays ForgeFlex Tools brand after filter",
   beforeResults = await home.resultsSignature();
   await home.forgeflexToolsCheckbox.check();
   await home.waitForResultsChange(beforeResults);
+  const filteredPage1 = await home.resultsSignature();
+  await home.page2Button.click();
+  await home.waitForResultsChange(filteredPage1);
   await home.combinationPliersHeading.click();
   await expect(home.text("ForgeFlex Tools")).toBeVisible();
   await home.open("/");
