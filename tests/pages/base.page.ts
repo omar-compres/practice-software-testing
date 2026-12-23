@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 type AriaRole = Parameters<Page["getByRole"]>[0];
@@ -6,6 +7,14 @@ const frontendOrigin = "https://practicesoftwaretesting.com/";
 
 export class BasePage {
   constructor(protected readonly page: Page) {}
+
+  uniqueRunId(prefix = "run"): string {
+    return `${prefix}_${randomUUID().slice(0, 8)}`;
+  }
+
+  uniqueEmail(domain = "domain.com"): string {
+    return `test_${randomUUID().slice(0, 8)}@${domain}`;
+  }
 
   async open(path: string): Promise<void> {
     await this.page.goto(new URL(path, frontendOrigin).toString());
@@ -24,6 +33,27 @@ export class BasePage {
   }
 
   async resultsSignature(): Promise<string> {
+    let last = "";
+    let stable = 0;
+    await expect.poll(async () => {
+      const current = await this.readResultsSignature();
+      if (current === "[]") {
+        last = "";
+        stable = 0;
+        return false;
+      }
+      if (current === last) {
+        stable += 1;
+      } else {
+        last = current;
+        stable = 1;
+      }
+      return stable >= 2;
+    }).toBe(true);
+    return last;
+  }
+
+  private async readResultsSignature(): Promise<string> {
     const main = this.page.getByRole("main");
     const scope = (await main.count()) > 0 ? main : this.page.locator("body");
     const links = scope.getByRole("link");
@@ -33,11 +63,27 @@ export class BasePage {
   }
 
   async waitForResultsChange(previous: string): Promise<void> {
-    await expect.poll(async () => this.resultsSignature()).not.toBe(previous);
+    let last = "";
+    let stable = 0;
+    await expect.poll(async () => {
+      const current = await this.readResultsSignature();
+      if (current === "[]" || current === previous) {
+        last = "";
+        stable = 0;
+        return false;
+      }
+      if (current === last) {
+        stable += 1;
+      } else {
+        last = current;
+        stable = 1;
+      }
+      return stable >= 2;
+    }).toBe(true);
   }
 
   async expectResultsChanged(previous: string): Promise<void> {
-    const current = await this.resultsSignature();
+    const current = await this.readResultsSignature();
     expect(current).not.toBe(previous);
     expect(current).not.toBe("[]");
   }
