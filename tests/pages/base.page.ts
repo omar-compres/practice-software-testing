@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 type AriaRole = Parameters<Page["getByRole"]>[0];
@@ -6,6 +7,14 @@ const frontendOrigin = "https://practicesoftwaretesting.com/";
 
 export class BasePage {
   constructor(protected readonly page: Page) {}
+
+  uniqueRunId(prefix = "run"): string {
+    return `${prefix}_${randomUUID().slice(0, 8)}`;
+  }
+
+  uniqueEmail(domain = "domain.com"): string {
+    return `test_${randomUUID().slice(0, 8)}@${domain}`;
+  }
 
   async open(path: string): Promise<void> {
     await this.page.goto(new URL(path, frontendOrigin).toString());
