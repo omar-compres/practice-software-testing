@@ -7,7 +7,6 @@ const frontendOrigin = "https://practicesoftwaretesting.com/";
 
 export class BasePage {
   readonly rentalsHeading = this.getByRole("heading", { name: "Rentals" });
-
   constructor(protected readonly page: Page) {}
 
   uniqueRunId(prefix = "run"): string {
