@@ -11,6 +11,7 @@ export class HomePage extends BasePage {
   readonly hammerCheckbox = this.getByRole("checkbox", { name: "Hammer" });
   readonly page2Button = this.getByRole("button", { name: "Page-2" });
   readonly pliersHeading = this.getByRole("heading", { name: "Pliers" });
+  readonly quantitySpinbutton = this.getByRole("spinbutton", { name: "Quantity" });
   readonly searchButton = this.getByRole("button", { name: "Search" });
   readonly searchTextbox = this.getByRole("textbox", { name: "Search" });
   readonly sortCombobox = this.getByRole("combobox", { name: "sort" });
