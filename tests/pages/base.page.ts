@@ -112,6 +112,10 @@ export class BasePage {
     return this.page.getByRole(role, { ...options, exact: true });
   }
 
+  getByLabel(value: string): Locator {
+    return this.page.getByLabel(value, { exact: true });
+  }
+
   getByText(value: string): Locator {
     return this.page.getByText(value);
   }
