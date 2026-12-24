@@ -6,8 +6,6 @@ const currencyAmount = /[$€£¥]\s?\d{1,3}(?:,\d{3})*(?:\.\d{2})/;
 const frontendOrigin = "https://practicesoftwaretesting.com/";
 
 export class BasePage {
-  readonly rentalsHeading = this.getByRole("heading", { name: "Rentals" });
-
   constructor(protected readonly page: Page) {}
 
   uniqueRunId(prefix = "run"): string {
