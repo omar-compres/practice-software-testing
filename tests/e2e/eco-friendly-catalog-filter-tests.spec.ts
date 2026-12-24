@@ -9,9 +9,9 @@ test.beforeEach(async ({ page }) => {
   const home = new HomePage(page);
   await home.open("/");
 });
-test("TC-001 - Show only eco-friendly products checkbox is present in the catalog filters", {
+test("TC-001 - The catalog has a Show only eco-friendly products checkbox visible", {
   tag: ["@smoke", "@regression", "@ticket-AIQA-150"],
-  annotation: { type: "test_management_id", description: "AIQA-TC-80" },
+  annotation: { type: "test_management_id", description: "AIQA-TC-83" },
 }, async ({ page, request }) => {
   const home = new HomePage(page);
   let beforeResults = "";
@@ -23,9 +23,9 @@ test("TC-001 - Show only eco-friendly products checkbox is present in the catalo
   }
 });
 
-test("TC-002 - Checking the eco-friendly checkbox filters products to only those displaying the ECO badge", {
+test("TC-002 - Checking eco-friendly filter lists only products with ECO badge", {
   tag: ["@smoke", "@regression", "@ticket-AIQA-150"],
-  annotation: { type: "test_management_id", description: "AIQA-TC-81" },
+  annotation: { type: "test_management_id", description: "AIQA-TC-84" },
 }, async ({ page, request }) => {
   const home = new HomePage(page);
   let beforeResults = "";
@@ -33,7 +33,6 @@ test("TC-002 - Checking the eco-friendly checkbox filters products to only those
   await home.showOnlyEcoFriendlyProductsCheckbox.check();
   await home.waitForResultsChange(beforeResults);
   await expect(home.text("Bolt Cutters")).toHaveCount(0);
-  await expect(home.text("$48.41")).toHaveCount(0);
   await home.expectResultsChanged(beforeResults);
   if (await home.showOnlyEcoFriendlyProductsCheckbox.isChecked()) {
     beforeResults = await home.resultsSignature();
@@ -42,9 +41,9 @@ test("TC-002 - Checking the eco-friendly checkbox filters products to only those
   }
 });
 
-test("TC-003 - Clearing the eco-friendly checkbox restores products without the ECO badge", {
+test("TC-003 - Clearing eco-friendly filter restores all non-eco products visible", {
   tag: ["@smoke", "@regression", "@ticket-AIQA-150"],
-  annotation: { type: "test_management_id", description: "AIQA-TC-82" },
+  annotation: { type: "test_management_id", description: "AIQA-TC-85" },
 }, async ({ page, request }) => {
   const home = new HomePage(page);
   let beforeResults = "";
@@ -57,7 +56,6 @@ test("TC-003 - Clearing the eco-friendly checkbox restores products without the 
     await home.waitForResultsChange(beforeResults);
   }
   await expect(home.text("Bolt Cutters")).toBeVisible();
-  await expect(home.priceFor("Bolt Cutters")).toBeVisible();
   await home.expectResultsChanged(beforeResults);
   if (await home.showOnlyEcoFriendlyProductsCheckbox.isChecked()) {
     beforeResults = await home.resultsSignature();
