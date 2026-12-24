@@ -6,6 +6,8 @@ const currencyAmount = /[$€£¥]\s?\d{1,3}(?:,\d{3})*(?:\.\d{2})/;
 const frontendOrigin = "https://practicesoftwaretesting.com/";
 
 export class BasePage {
+  readonly rentalsHeading = this.getByRole("heading", { name: "Rentals" });
+
   constructor(protected readonly page: Page) {}
 
   uniqueRunId(prefix = "run"): string {
@@ -110,6 +112,10 @@ export class BasePage {
 
   getByRole(role: AriaRole, options: { name: string }): Locator {
     return this.page.getByRole(role, { ...options, exact: true });
+  }
+
+  getByLabel(value: string): Locator {
+    return this.page.getByLabel(value, { exact: true });
   }
 
   getByText(value: string): Locator {
