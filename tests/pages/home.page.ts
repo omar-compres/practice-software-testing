@@ -1,7 +1,10 @@
 import { BasePage } from "./base.page";
 
 export class HomePage extends BasePage {
+  readonly addToCartButton = this.getByRole("button", { name: "Add to cart" });
+  readonly addToFavouritesButton = this.getByRole("button", { name: "Add to favourites" });
   readonly chiselsCheckbox = this.getByRole("checkbox", { name: "Chisels" });
+  readonly combinationPliersCompareCombinationPliersCoABCDE1415Link = this.getByRole("link", { name: "Combination Pliers Compare Combination Pliers CO₂: A B C D E $14.15" });
   readonly combinationPliersHeading = this.getByRole("heading", { name: "Combination Pliers" });
   readonly forgeflexToolsCheckbox = this.getByRole("checkbox", { name: "ForgeFlex Tools" });
   readonly hammerCheckbox = this.getByRole("checkbox", { name: "Hammer" });
